@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About | Isha Jaiswal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #c4f1ff, #ffe4e6, #fef3c7);
+      --card-bg: #ffffffee;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --accent: #6366f1;
+      --border-subtle: #e5e7eb;
+      --chip-bg: #eef2ff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-grad);
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.8rem 1.6rem;
+      background: #ffffffdd;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .logo { font-weight: 800; letter-spacing: 0.18em; font-size: 0.9rem; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 1.2rem; font-size: 0.9rem; }
+    .nav-links a {
+      color: var(--text-muted);
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); border-color: var(--accent); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.5rem 3.2rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    .muted { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.4rem; max-width: 40rem; }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 1.1rem;
+      padding: 1.2rem 1.3rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+    }
+    h2 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+    ul { padding-left: 1.1rem; font-size: 0.9rem; color: var(--text-muted); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+    .chip {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: #312e81;
+    }
+
+    details { margin-top: 0.6rem; }
+    details summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.87rem;
+      color: var(--accent);
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details p, details ul { margin-top: 0.5rem; }
+
+    @media (max-width: 800px) {
+      .grid-two { grid-template-columns: 1fr; }
+      .navbar { flex-wrap: wrap; row-gap: 0.4rem; }
+      .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">IJ</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>About me</h1>
+    <p class="muted">
+      I’m an MBA candidate at IIM Ranchi, originally from Patna – small town roots,
+      big ambition, and a very grounded understanding of people. I like clarity,
+      structure, and work that actually moves things forward.
+    </p>
+
+    <section class="grid-two">
+      <article class="card">
+        <h2>How I work</h2>
+        <p class="muted" style="margin-bottom:0.6rem;">
+          I’m the person who will quietly sit, map the chaos, and then give the team a clear,
+          step-by-step plan. I like combining research, numbers and human behaviour to decide
+          what to do next.
+        </p>
+        <details>
+          <summary>Tap to read a bit more</summary>
+          <p class="muted">
+            In group projects, internships or committees, I naturally take ownership of
+            structure – timelines, who’s doing what, where the bottlenecks are, and how
+            to keep quality high without burning everyone out.
+          </p>
+        </details>
+        <div class="chip-row">
+          <span class="chip">Structured thinker</span>
+          <span class="chip">Team player & leader</span>
+          <span class="chip">Attention to detail</span>
+          <span class="chip">Calm under pressure</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Core strengths</h2>
+        <ul>
+          <li>Working with teams & leading them when needed</li>
+          <li>Breaking unstructured problems into tracks</li>
+          <li>Designing clean, simple decks & narratives</li>
+          <li>Using data & research instead of guesswork</li>
+        </ul>
+        <details>
+          <summary>See how this shows up</summary>
+          <ul>
+            <li>Handled both “middle management” and “top management” roles in the Cultural Committee.</li>
+            <li>Owned coordination & decisions as Council member of Management Triathlon.</li>
+          </ul>
+        </details>
+      </article>
+    </section>
+
+    <section style="margin-top:2.3rem;">
+      <article class="card">
+        <h2>Academic & creative highlights</h2>
+        <ul>
+          <li>MBA – Indian Institute of Management Ranchi</li>
+          <li>Undergraduate in business & management (BBA)</li>
+          <li>Research work in consumer behaviour & voice search usage in India</li>
+          <li>One original song published on Spotify (for fun & sanity)</li>
+        </ul>
+        <details>
+          <summary>Listen to the song</summary>
+          <p class="muted">Here’s the track I released:</p>
+          <iframe style="border-radius:12px;margin-top:0.4rem;" src="https://open.spotify.com/embed/track/42jd8tuRFtc0cY8bVGjuVZ?utm_source=generator"
+                  width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </details>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

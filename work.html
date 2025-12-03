@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Work | Isha Jaiswal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #e0f2fe, #f5d0fe, #fee2e2);
+      --card-bg: #ffffffee;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --accent: #22c55e;
+      --border-subtle: #e5e7eb;
+      --chip-bg: #dcfce7;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-grad);
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.8rem 1.6rem;
+      background: #ffffffdd;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .logo { font-weight: 800; letter-spacing: 0.18em; font-size: 0.9rem; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 1.2rem; font-size: 0.9rem; }
+    .nav-links a {
+      color: var(--text-muted);
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); border-color: var(--accent); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.5rem 3.2rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .muted { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.6rem; max-width: 42rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 1.1rem;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-bottom: 0.3rem; }
+    .chip {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: #166534;
+    }
+
+    details { margin-top: 0.4rem; }
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--accent);
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details ul, details p { margin-top: 0.4rem; font-size: 0.9rem; color: var(--text-muted); padding-left: 1.1rem; }
+
+    iframe { border-radius: 12px; border: none; }
+
+    @media (max-width: 800px) {
+      .navbar { flex-wrap: wrap; row-gap: 0.4rem; }
+      .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">IJ</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="work.html" class="active">Work</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Work & projects</h1>
+    <p class="muted">
+      A quick view into the kind of work I’ve done – from internships and leadership roles
+      to research and a bit of music on the side. Tap “learn more” where you want detail;
+      everything else stays light.
+    </p>
+
+    <section class="grid">
+      <!-- Centle internship -->
+      <article class="card">
+        <h2>Marketing Strategy Intern – Centle, Hyderabad</h2>
+        <p>EdTech | Consumer insights | Funnel thinking</p>
+        <div class="chip-row">
+          <span class="chip">Webinar strategy</span>
+          <span class="chip">Content calendar</span>
+          <span class="chip">A/B testing</span>
+          <span class="chip">Dashboards</span>
+        </div>
+        <details>
+          <summary>Learn more</summary>
+          <ul>
+            <li>Curated end-to-end execution of a 4-part career-focused webinar campaign, scripting content and managing creatives.</li>
+            <li>Designed and scheduled a 60+ post content calendar using AIDA & PAS frameworks to grow engagement.</li>
+            <li>Optimised user journeys with QR CTAs and WhatsApp triggers, focusing on conversions and retention.</li>
+            <li>Executed A/B tests on hooks, captions and formats to improve CTR and average watch time.</li>
+            <li>Segmented 500+ learner responses to build user profiles and refine positioning.</li>
+            <li>Built a Power BI dashboard with 60+ KPIs and analysed 2,000+ data points to uncover churn drivers and retention levers.</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- Cultural Committee -->
+      <article class="card">
+        <h2>Senior Member – Cultural Committee, IIM Ranchi</h2>
+        <p>Event leadership | Stakeholder management</p>
+        <div class="chip-row">
+          <span class="chip">Team leadership</span>
+          <span class="chip">Vendor & sponsor handling</span>
+          <span class="chip">Decision making</span>
+        </div>
+        <details>
+          <summary>Learn more</summary>
+          <p>
+            In first year, I worked as the execution backbone – accountable upwards to seniors
+            for every detail. In second year, I moved into a senior role, taking decisions,
+            guiding juniors, resolving conflicts and ensuring events ran smoothly. I’ve basically
+            seen “middle management” and “top management” in a mini version.
+          </p>
+        </details>
+      </article>
+
+      <!-- Management Triathlon -->
+      <article class="card">
+        <h2>Council Member – Management Triathlon</h2>
+        <p>Large-format campus event | Ops & coordination</p>
+        <div class="chip-row">
+          <span class="chip">Planning</span>
+          <span class="chip">Multi-team coordination</span>
+        </div>
+        <details>
+          <summary>Learn more</summary>
+          <p>
+            Helped run one of the biggest flagship events on campus – planning timelines,
+            coordinating different councils and handling on-ground problem solving. It taught
+            me how to stay calm and structured when a lot is happening at once.
+          </p>
+        </details>
+      </article>
+
+      <!-- Research project: Westernization -->
+      <article class="card">
+        <h2>Research: Westernisation of Indian casual wear</h2>
+        <p>BRM live project | Consumer behaviour</p>
+        <div class="chip-row">
+          <span class="chip">Survey design</span>
+          <span class="chip">SPSS</span>
+          <span class="chip">Hypothesis testing</span>
+        </div>
+        <details>
+          <summary>Learn more</summary>
+          <ul>
+            <li>Worked on questions like: “Should foreign brands enter Indian casual-wear?” and “How do youth perceive Indian vs western casual outfits?”</li>
+            <li>Designed a structured questionnaire, collected data, and analysed it using chi-square tests, t-tests, ANOVA, regression and clustering in SPSS.</li>
+            <li>Identified segments based on attitudes, willingness to pay and symbolism attached to Indian vs western clothing.</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- Research: Voice search -->
+      <article class="card">
+        <h2>Research assistance – Voice search usage in India</h2>
+        <p>Academic research support | Focus group</p>
+        <div class="chip-row">
+          <span class="chip">Qualitative insights</span>
+          <span class="chip">Consumer tech</span>
+        </div>
+        <details>
+          <summary>Learn more</summary>
+          <p>
+            Assisted a faculty member on research around voice search (Google, Alexa, Siri and
+            others). Participated in focus groups, helped refine questions and captured insights
+            on how, when and why Indian users adopt voice-based search.
+          </p>
+        </details>
+      </article>
+
+      <!-- Spotify song -->
+      <article class="card">
+        <h2>Original song on Spotify</h2>
+        <p>Side project | Creative outlet</p>
+        <div class="chip-row">
+          <span class="chip">Songwriting</span>
+          <span class="chip">Vocal performance</span>
+        </div>
+        <details open>
+          <summary>Listen</summary>
+          <p class="muted" style="margin-top:0.4rem;">
+            This is a small piece of my creative side – something I did purely because I enjoy it:
+          </p>
+          <iframe src="https://open.spotify.com/embed/track/42jd8tuRFtc0cY8bVGjuVZ?utm_source=generator"
+                  width="100%" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </details>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

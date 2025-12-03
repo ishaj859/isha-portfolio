@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact | Isha Jaiswal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fee2e2, #e9d5ff, #bfdbfe);
+      --card-bg: #ffffffee;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --accent: #f97316;
+      --border-subtle: #e5e7eb;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-grad);
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+    a { color: var(--accent); text-decoration: none; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.8rem 1.6rem;
+      background: #ffffffdd;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .logo { font-weight: 800; letter-spacing: 0.18em; font-size: 0.9rem; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 1.2rem; font-size: 0.9rem; }
+    .nav-links a {
+      color: var(--text-muted);
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); border-color: var(--accent); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.5rem 3.2rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .muted { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.6rem; max-width: 40rem; }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 1.1rem;
+      padding: 1.2rem 1.3rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+    }
+    label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.2rem; }
+    input, textarea {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.7rem;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffffcc;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s, box-shadow 0.18s, transform 0.1s, border-color 0.18s;
+    }
+    .btn-primary {
+      background: radial-gradient(circle at top left, #f97316, #ec4899);
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 12px 28px rgba(236,72,153,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 16px 32px rgba(236,72,153,0.45); }
+    .btn-ghost { background: #ffffffaa; }
+    .btn-ghost:hover { background: #fff; border-color: var(--accent); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.8rem; }
+
+    @media (max-width: 800px) {
+      .grid-two { grid-template-columns: 1fr; }
+      .navbar { flex-wrap: wrap; row-gap: 0.4rem; }
+      .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">IJ</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Let’s connect</h1>
+    <p class="muted">
+      If you’d like to talk about a role, a project, or just swap ideas, you can write to me
+      directly here. The form below opens your email with everything pre-filled so it reaches:
+      <strong>isha.jaiswal24m@iimranchi.ac.in</strong>.
+    </p>
+
+    <section class="grid-two">
+      <article class="card">
+        <h2 style="margin-bottom:0.6rem;">Message form</h2>
+        <form action="mailto:isha.jaiswal24m@iimranchi.ac.in" method="POST" enctype="text/plain">
+          <label for="name">Name</label>
+          <input id="name" name="Name" type="text" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="Email" type="email" required />
+
+          <label for="msg">Message</label>
+          <textarea id="msg" name="Message" required></textarea>
+
+          <button type="submit" class="btn btn-primary">Send email</button>
+        </form>
+        <p class="muted" style="margin-top:0.6rem;font-size:0.83rem;">
+          This uses your default mail app so you can also keep a copy of the message.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2 style="margin-bottom:0.6rem;">Direct touchpoints</h2>
+        <p class="muted">
+          Prefer shortcuts? These three buttons cover most use-cases.
+        </p>
+        <div class="btn-row">
+          <a href="Isha_Jaiswal_CV.pdf" download class="btn btn-ghost">⬇ Download CV</a>
+          <a href="mailto:isha.jaiswal24m@iimranchi.ac.in" class="btn btn-ghost">📧 Email</a>
+          <a href="https://wa.me/918210108100" target="_blank" class="btn btn-ghost">💬 WhatsApp</a>
+        </div>
+        <p class="muted" style="margin-top:1rem;">
+          Phone: <strong>+91 8210108100</strong><br/>
+          Email: <strong>isha.jaiswal24m@iimranchi.ac.in</strong>
+        </p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

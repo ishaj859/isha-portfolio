@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Isha Jaiswal | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff7ae, #ffd1dc, #c4f1ff);
+      --card-bg: #ffffffee;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --accent: #ec4899;
+      --accent-soft: #fce7f3;
+      --border-subtle: #e5e7eb;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-grad);
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+    a { text-decoration: none; color: var(--accent); }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #ffffffdd;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.6rem;
+    }
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 1.2rem; font-size: 0.9rem; }
+    .nav-links a {
+      color: var(--text-muted);
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.4rem 1.5rem 3rem;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 2.2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+    .tagline {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-size: 2.6rem;
+      line-height: 1.1;
+      margin-bottom: 0.6rem;
+    }
+    .accent { color: var(--accent); }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      max-width: 32rem;
+    }
+    .actions {
+      margin: 1.5rem 0 1rem;
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-main);
+      background: #ffffffaa;
+      transition: background 0.18s, box-shadow 0.18s, transform 0.1s, border-color 0.18s;
+    }
+    .btn-primary {
+      background: radial-gradient(circle at top left, #f97316, #ec4899);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 16px 32px rgba(236,72,153,0.4); }
+    .btn-outline { background: #ffffff90; }
+    .btn-outline:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .btn-ghost { background: transparent; }
+    .btn-ghost:hover { background: #ffffffaa; }
+
+    .meta-strip {
+      margin-top: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .meta-strip span {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: #ffffffaa;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 1.1rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+    }
+    .card h3 { margin-bottom: 0.4rem; font-size: 1rem; }
+    .card ul { margin-left: 1.1rem; color: var(--text-muted); font-size: 0.9rem; }
+    .tag-row {
+      margin-top: 0.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #9d174d;
+    }
+
+    .section-heading {
+      margin-top: 0.2rem;
+      margin-bottom: 0.4rem;
+      font-size: 1.3rem;
+    }
+    .section-text {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      max-width: 34rem;
+    }
+
+    /* HIGHLIGHTS SECTION */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+      margin-top: 2.5rem;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+    .chip {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #075985;
+    }
+    details {
+      margin-top: 0.5rem;
+    }
+    details summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      color: var(--accent);
+      list-style: none;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details p, details ul {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding-left: 0.2rem;
+    }
+
+    /* FOOTER STRIP */
+    .footer-strip {
+      margin-top: 2.4rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .footer-strip span {
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: #ffffffaa;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* MINI BOT WIDGET */
+    .bot-toggle {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+    }
+    .bot-card {
+      background: #ffffffee;
+      border-radius: 1rem;
+      padding: 0.7rem 0.9rem;
+      max-width: 260px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+    .bot-card p { color: var(--text-muted); margin-top: 0.25rem; }
+    .bot-card strong { color: var(--text-main); }
+    .bot-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      background: radial-gradient(circle at top left, #f97316, #ec4899);
+      color: white;
+      box-shadow: 0 12px 26px rgba(236,72,153,0.45);
+    }
+    .bot-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.35rem;
+    }
+    .bot-chip {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 999px;
+      background: #fee2ff;
+      color: #9d174d;
+    }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { order: -1; }
+      h1 { font-size: 2.2rem; }
+      .navbar { flex-wrap: wrap; row-gap: 0.4rem; }
+      .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; }
+      .bot-toggle { right: 10px; bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">IJ</div>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <p class="tagline">MBA • IIM Ranchi • Strategy • Marketing • AI</p>
+        <h1>Hi, I’m <span class="accent">Isha Jaiswal</span>.</h1>
+        <p class="subtitle">
+          I enjoy taking messy, unstructured problems and turning them into calm, clear
+          roadmaps – using research, analytics, AI tools and people-first execution.
+        </p>
+
+        <div class="actions">
+          <a href="Isha_Jaiswal_CV.pdf" class="btn btn-primary" download>⬇ Download CV</a>
+          <a href="work.html" class="btn btn-outline">See my work</a>
+          <a href="https://wa.me/918210108100" target="_blank" class="btn btn-ghost">💬 WhatsApp</a>
+        </div>
+
+        <div class="meta-strip">
+          <span>📍 Patna → IIM Ranchi</span>
+          <span>📧 isha.jaiswal24m@iimranchi.ac.in</span>
+          <span>📱 +91 8210108100</span>
+        </div>
+
+        <h2 class="section-heading">Quick snapshot</h2>
+        <p class="section-text">
+          MBA at IIM Ranchi • Marketing & Strategy • Summer Internship in EdTech •
+          Research in consumer behaviour & voice search • Event & team leadership •
+          One song on Spotify • Heavy everyday user of AI as a thinking and execution partner.
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="card">
+          <h3>What I enjoy doing</h3>
+          <ul>
+            <li>Understanding consumers and markets</li>
+            <li>Designing clear strategies from data</li>
+            <li>Owning projects end-to-end with teams</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Centle – EdTech internship</span>
+            <span class="tag">Cultural Committee</span>
+            <span class="tag">Management Triathlon</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Current focus</h3>
+          <ul>
+            <li>Marketing strategy & consumer insights</li>
+            <li>AI-assisted problem solving</li>
+            <li>Research-backed decision making</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS / AI / INTERACTIONS -->
+    <section>
+      <h2 class="section-heading">A bit more about how I work</h2>
+      <div class="highlights">
+        <!-- AI & tools -->
+        <article class="card">
+          <h3>AI & tools I like using</h3>
+          <p class="section-text">
+            I treat AI as my co-pilot – for research, structuring ideas, drafting and dashboards.
+          </p>
+          <div class="chip-row">
+            <span class="chip">ChatGPT & other LLMs</span>
+            <span class="chip">Power BI</span>
+            <span class="chip">Excel / Sheets</span>
+          </div>
+          <details>
+            <summary>See how I use them</summary>
+            <p>
+              In my Centle internship and projects, I’ve used AI to summarise large secondary
+              research, generate first-draft structures for reports, and quickly test different
+              ways of positioning ideas before refining them manually.
+            </p>
+          </details>
+        </article>
+
+        <!-- Leadership -->
+        <article class="card">
+          <h3>Leading & working with teams</h3>
+          <p class="section-text">
+            I’ve seen both sides: executing under seniors and then leading juniors myself.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Cultural Committee</span>
+            <span class="chip">Management Triathlon</span>
+          </div>
+          <details>
+            <summary>What that looked like</summary>
+            <p>
+              From being accountable for every detail to seniors in year one, to making calls
+              and guiding juniors in year two – I’ve handled planning, delegation,
+              on-ground fixes and quality checks.
+            </p>
+          </details>
+        </article>
+
+        <!-- Fast facts -->
+        <article class="card">
+          <h3>Fast facts</h3>
+          <p class="section-text">
+            A few quick things that describe me better than a long paragraph.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Research projects</span>
+            <span class="chip">EdTech experience</span>
+            <span class="chip">Spotify track</span>
+          </div>
+          <details>
+            <summary>Tap for details</summary>
+            <ul>
+              <li>Live BRM project on westernisation of Indian casual wear.</li>
+              <li>Assisted research on voice search usage in India.</li>
+              <li>Published an original song on Spotify as a creative side project.</li>
+            </ul>
+          </details>
+        </article>
+      </div>
+
+      <div class="footer-strip">
+        <span>Curious about the detailed stories? → <a href="work.html">Check the Work page</a></span>
+        <span>Prefer talking instead? → <a href="contact.html">Let’s connect</a></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINI BOT WIDGET -->
+  <div class="bot-toggle">
+    <div class="bot-card" id="botCard">
+      <strong>Mini-Isha 👋</strong>
+      <p>Hi! I’m the tiny portfolio bot. I can share:</p>
+      <div class="bot-chip-row">
+        <span class="bot-chip">What Isha likes working on</span>
+        <span class="bot-chip">How she uses AI</span>
+        <span class="bot-chip">Fun fact: Spotify track</span>
+      </div>
+      <p style="margin-top:0.4rem;">Click the pink bubble again to hide me.</p>
+    </div>
+    <button class="bot-btn" id="botButton" aria-label="Open mini bot">
+      🤖
+    </button>
+  </div>
+
+  <script>
+    // simple toggle for mini-bot
+    const botBtn = document.getElementById('botButton');
+    const botCard = document.getElementById('botCard');
+
+    botBtn.addEventListener('click', () => {
+      botCard.style.display = botCard.style.display === 'block' ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
